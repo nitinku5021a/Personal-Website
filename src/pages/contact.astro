@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+---
+<BaseLayout title="Contact | Nitin Kumar">
+  <Header />
+  <main class="space-y-10">
+    <SectionHeading eyebrow="Contact" title="Get in touch" description="For collaborations, project questions, or thoughtful conversation." />
+    <div class="space-y-4 text-base leading-8 text-ink-700">
+      <p>Email: <a class="text-accent-700" href="mailto:nitin.iit@gmail.com">nitin.iit@gmail.com</a></p>
+      <p>GitHub: <a class="text-accent-700" href="https://github.com/nitinku5021a">github.com/nitinku5021a</a></p>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

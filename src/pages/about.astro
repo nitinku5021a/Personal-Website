@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+---
+<BaseLayout title="About | Nitin Kumar">
+  <Header />
+  <main class="space-y-14">
+    <section>
+      <SectionHeading eyebrow="About" title="Who I am" />
+      <div class="space-y-4 text-base leading-8 text-ink-700">
+        <p>I am an engineer, independent builder, market participant, and lifelong student of how systems work.</p>
+        <p>My background spans software engineering and business education, and my current work sits at the intersection of software, finance, and decision making.</p>
+        <p>I care about financial independence, useful tools, and creating systems that are durable, transparent, and personally meaningful.</p>
+      </div>
+    </section>
+
+    <section>
+      <SectionHeading eyebrow="Principles" title="How I work" />
+      <ul class="space-y-3 text-base leading-8 text-ink-700">
+        <li>Build small, useful things that compound over time.</li>
+        <li>Prefer clear systems over clever ones.</li>
+        <li>Stay close to the real problem and the real user.</li>
+        <li>Use technology to increase freedom, not just productivity.</li>
+      </ul>
+    </section>
+
+    <section>
+      <SectionHeading eyebrow="Interests" title="Areas of focus" />
+      <p class="max-w-prose text-base leading-8 text-ink-700">Software engineering, AI, market structure, personal finance, automation, independent research, and contemplative practice.</p>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

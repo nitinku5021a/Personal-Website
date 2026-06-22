@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+---
+<BaseLayout title="Now | Nitin Kumar">
+  <Header />
+  <main class="space-y-12">
+    <section>
+      <SectionHeading eyebrow="Now" title="Current focus" description="A public snapshot of what I am building and thinking about right now." />
+    </section>
+
+    <section class="grid gap-4 rounded-2xl border border-ink-200 bg-white p-6 shadow-sm">
+      <p><span class="font-semibold text-ink-950">Building:</span> AI-native finance and decision support systems.</p>
+      <p><span class="font-semibold text-ink-950">Learning:</span> Rust, agent architectures, and local AI models.</p>
+      <p><span class="font-semibold text-ink-950">Reading:</span> Notes on markets, systems, and long-term thinking.</p>
+      <p><span class="font-semibold text-ink-950">Thinking about:</span> How to make software more useful, legible, and aligned with real work.</p>
+      <p><span class="font-semibold text-ink-950">Recent experiments:</span> Better workflows for data review, automation, and personal knowledge capture.</p>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

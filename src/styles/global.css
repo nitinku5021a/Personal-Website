@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #111827;
+  background: #ffffff;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top, rgba(15, 118, 110, 0.07), transparent 28%),
+    linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+  color: #111827;
+}
+
+a {
+  text-underline-offset: 0.18em;
+}
+
+.site-shell {
+  max-width: 700px;
+}

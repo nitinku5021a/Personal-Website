@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+
+const projects = [
+  { name: 'PerFinPy', description: 'Open-source personal finance platform for net-worth tracking, accounting, and long-term wealth management.', href: '/projects/perfinpy' },
+  { name: 'Trading Platform', description: 'Real-time market data and execution system integrating Indian brokers, historical storage, and strategy automation.', href: '/projects/trading-platform' },
+  { name: 'Market Intelligence', description: 'Automated macro and market report pipeline that turns daily data into decision support.', href: '/projects/market-intelligence' },
+  { name: 'Vipassana Timer', description: 'An open-source meditation timer designed specifically for Vipassana practice.', href: '/projects/vipassana-timer' },
+];
+
+const writing = [
+  { title: 'Why I Prefer Local-First Tools', href: '/writing/local-first-tools' },
+  { title: 'Markets as Information Systems', href: '/writing/markets-as-information-systems' },
+  { title: 'Using AI Without Surrendering Judgment', href: '/writing/using-ai-without-surrendering-judgment' },
+  'Notes on financial independence',
+  'A simple meditation practice stack',
+];
+---
+<BaseLayout title="Nitin Kumar | Trader. Builder. Independent Researcher.">
+  <Header />
+
+  <main class="space-y-20">
+    <section>
+      <p class="text-sm font-medium uppercase tracking-[0.22em] text-accent-700">Home</p>
+      <h1 class="mt-4 text-4xl font-extrabold tracking-tight text-ink-950 sm:text-5xl">Trader. Builder. Independent Researcher.</h1>
+      <p class="mt-6 max-w-prose text-base leading-8 text-ink-700">
+        I build software, trade markets and explore ideas at the intersection of technology, finance, decision making and meditation.
+      </p>
+      <p class="mt-4 max-w-prose text-base leading-8 text-ink-700">
+        My interests span software engineering, artificial intelligence, market structure, personal finance, automation and contemplative practice.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3 text-sm font-medium">
+        <a class="rounded-full bg-ink-950 px-4 py-2 text-white" href="/projects">View Projects</a>
+        <a class="rounded-full border border-ink-200 px-4 py-2 text-ink-900" href="/writing">Read Writing</a>
+        <a class="rounded-full border border-ink-200 px-4 py-2 text-ink-900" href="https://github.com/nitinku5021a">GitHub</a>
+      </div>
+    </section>
+
+    <section>
+      <SectionHeading eyebrow="Featured Work" title="Projects" description="A few highlighted efforts across finance, trading, automation, and practice." />
+      <div class="grid gap-4">
+        {projects.map((project) => (
+          <article class="rounded-2xl border border-ink-200 bg-white p-5 shadow-sm">
+            <h3 class="text-lg font-semibold text-ink-950">{project.name}</h3>
+            <p class="mt-2 text-sm leading-7 text-ink-700">{project.description}</p>
+            <a class="mt-4 inline-block text-sm font-medium text-accent-700" href={project.href}>Learn more</a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section>
+      <SectionHeading eyebrow="Writing" title="Latest essays" description="Short notes and long-form thinking about building, markets, and learning." />
+      <ul class="space-y-3">
+        {writing.map((item) => (
+          typeof item === 'string'
+            ? <li class="border-b border-ink-100 pb-3 text-ink-800">{item}</li>
+            : <li class="border-b border-ink-100 pb-3"><a class="text-ink-800 hover:text-accent-700" href={item.href}>{item.title}</a></li>
+        ))}
+      </ul>
+      <a class="mt-4 inline-block text-sm font-medium text-accent-700" href="/writing">Browse writing</a>
+    </section>
+
+    <section>
+      <SectionHeading eyebrow="Current Focus" title="Now" description="A compact snapshot of what I am building, learning, and exploring right now." />
+      <div class="grid gap-3 rounded-2xl border border-ink-200 bg-ink-100 p-5 text-sm leading-7 text-ink-800">
+        <p><span class="font-semibold text-ink-950">Currently Building:</span> AI-native finance and decision support systems.</p>
+        <p><span class="font-semibold text-ink-950">Currently Learning:</span> Rust, agent architectures, and local AI models.</p>
+        <p><span class="font-semibold text-ink-950">Currently Exploring:</span> The intersection of markets, automation, and intelligence augmentation.</p>
+      </div>
+      <a class="mt-4 inline-block text-sm font-medium text-accent-700" href="/now">View full now page</a>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>

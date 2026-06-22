@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+
+const projects = [
+  { id: 'perfinpy', name: 'PerFinPy', status: 'Active', tags: 'Finance, Personal Productivity', problem: 'Track net worth and household finance in a structured, auditable way.', solution: 'A personal finance platform centered on accounting, reporting, and long-term wealth management.', architecture: 'Python, Flask, SQLite, SvelteKit.', lessons: 'Readable data and local control matter more than clever abstractions.' },
+  { id: 'trading-platform', name: 'Trading Platform', status: 'Active', tags: 'Trading, Finance, Automation', problem: 'Run real-time trading and market data workflows across multiple Indian brokers.', solution: 'A platform for historical storage, live execution, and automated strategy handling.', architecture: 'Python, PostgreSQL, Redis, WebSockets.', lessons: 'Operational reliability is a product feature, not just infrastructure.' },
+  { id: 'market-intelligence', name: 'Market Intelligence', status: 'Active', tags: 'AI, Markets, Automation', problem: 'Turn daily macro and market data into decision-support artifacts.', solution: 'An automated report pipeline that gathers signals and synthesizes them into useful summaries.', architecture: 'n8n, PostgreSQL, Python, LLMs.', lessons: 'Automation should reduce noise before it adds intelligence.' },
+  { id: 'vipassana-timer', name: 'Vipassana Timer', status: 'Published', tags: 'Meditation, Personal Productivity', problem: 'Support disciplined meditation practice with a simple, open tool.', solution: 'A dedicated meditation timer for Vipassana practitioners.', architecture: 'Static web app.', lessons: 'The best tools can be calm, minimal, and almost invisible.' },
+];
+---
+<BaseLayout title="Projects | Nitin Kumar">
+  <Header />
+  <main class="space-y-12">
+    <section>
+      <SectionHeading eyebrow="Projects" title="Selected work" description="Each project includes the problem, solution, architecture, and what I learned building it." />
+    </section>
+
+    <div class="space-y-6">
+      {projects.map((project) => (
+        <article id={project.id} class="rounded-2xl border border-ink-200 bg-white p-6 shadow-sm">
+          <div class="flex flex-wrap items-center gap-3">
+            <h2 class="text-2xl font-bold text-ink-950">{project.name}</h2>
+            <span class="rounded-full bg-ink-100 px-3 py-1 text-xs font-semibold text-ink-700">{project.status}</span>
+          </div>
+          <p class="mt-4 text-sm font-semibold uppercase tracking-[0.18em] text-ink-500">{project.tags}</p>
+          <div class="mt-5 space-y-4 text-base leading-8 text-ink-700">
+            <p><span class="font-semibold text-ink-950">Problem:</span> {project.problem}</p>
+            <p><span class="font-semibold text-ink-950">Solution:</span> {project.solution}</p>
+            <p><span class="font-semibold text-ink-950">Architecture:</span> {project.architecture}</p>
+            <p><span class="font-semibold text-ink-950">Lessons learned:</span> {project.lessons}</p>
+          </div>
+          <a class="mt-5 inline-block text-sm font-medium text-accent-700" href="https://github.com/nitinku5021a">GitHub link</a>
+        </article>
+      ))}
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

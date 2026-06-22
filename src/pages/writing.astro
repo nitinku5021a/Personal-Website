@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+
+const categories = ['Technology', 'Markets', 'AI', 'Personal Finance', 'Meditation', 'Decision Making', 'Learning Notes'];
+const articles = [
+  { title: 'Why I Prefer Local-First Tools', href: '/writing/local-first-tools' },
+  { title: 'Markets as Information Systems', href: '/writing/markets-as-information-systems' },
+  { title: 'Using AI Without Surrendering Judgment', href: '/writing/using-ai-without-surrendering-judgment' },
+  'A simple framework for financial independence',
+  'Meditation, attention, and work quality',
+];
+---
+<BaseLayout title="Writing | Nitin Kumar">
+  <Header />
+  <main class="space-y-12">
+    <section>
+      <SectionHeading eyebrow="Writing" title="Articles and essays" description="Notes organized around the ideas I keep returning to." />
+      <div class="flex flex-wrap gap-2">
+        {categories.map((category) => (
+          <span class="rounded-full border border-ink-200 px-3 py-1 text-xs font-medium text-ink-700">{category}</span>
+        ))}
+      </div>
+    </section>
+
+    <section>
+      <h2 class="text-lg font-semibold text-ink-950">Latest</h2>
+      <ul class="mt-4 space-y-3">
+        {articles.map((article) => (
+          typeof article === 'string'
+            ? <li class="border-b border-ink-100 pb-3 text-ink-800">{article}</li>
+            : <li class="border-b border-ink-100 pb-3"><a class="text-ink-800 hover:text-accent-700" href={article.href}>{article.title}</a></li>
+        ))}
+      </ul>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
